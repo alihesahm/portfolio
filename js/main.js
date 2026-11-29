@@ -380,6 +380,22 @@
     els.forEach((e) => io.observe(e));
   }
 
+  /* ---------- Highlight the nav link of the section in view ---------- */
+  const navLinks = [...document.querySelectorAll('.nav a[href^="#"]')];
+  const spySections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  function updateNav() {
+    const line = window.scrollY + window.innerHeight * 0.4;
+    let current = null;
+    spySections.forEach((s) => { if (s.getBoundingClientRect().top + window.scrollY <= line) current = s.id; });
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (atBottom && spySections.length) current = spySections[spySections.length - 1].id;
+    navLinks.forEach((a) => {
+      const on = a.getAttribute("href") === "#" + current;
+      a.classList.toggle("is-active", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+  }
+
   /* ---------- Render + events ---------- */
   function renderAll() {
     renderStatic();
@@ -443,8 +459,11 @@
   });
 
   window.addEventListener("popstate", syncFromHash);
+  window.addEventListener("scroll", updateNav, { passive: true });
+  window.addEventListener("resize", updateNav);
 
   setLang(lang);
   drawHero();
   syncFromHash();
+  updateNav();
 })();

@@ -72,8 +72,14 @@ button { font: inherit; color: inherit; }
 }
 .logo::after { content: "."; color: var(--accent); }
 .nav { display: flex; gap: 28px; margin-inline-start: auto; }
-.nav a { text-decoration: none; font-size: .92rem; color: var(--ink-2); transition: color .2s; }
-.nav a:hover { color: var(--ink); }
+.nav a { position: relative; text-decoration: none; font-size: .92rem; color: var(--ink-2); transition: color .2s; }
+.nav a:hover, .nav a.is-active { color: var(--ink); }
+.nav a.is-active { font-weight: 600; }
+.nav a::after {
+  content: ""; position: absolute; inset-inline: 0; bottom: -8px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transition: transform .25s ease;
+}
+.nav a.is-active::after { transform: scaleX(1); }
 .lang {
   border: 1.5px solid var(--ink); background: transparent; cursor: pointer;
   height: 36px; min-width: 52px; padding: 0 12px; border-radius: 999px;
