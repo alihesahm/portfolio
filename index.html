@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohammed Omar — Steel Structures Portfolio</title>
+  <meta name="description" content="Portfolio of Eng. Mohammed Omar, civil engineer specialised in steel structures design — ملف أعمال م. محمد عمر، مهندس مدني متخصص في تصميم المنشآت المعدنية.">
+  <meta property="og:title" content="Mohammed Omar — Steel Structures Portfolio">
+  <meta property="og:description" content="Steel structures analysis, design, connections & drawings.">
+  <meta property="og:image" content="images/projects/p01/01.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+
+  <!-- ========== Header ========== -->
+  <header class="topbar">
+    <div class="wrap topbar__in">
+      <a href="#top" class="logo" data-bind="shortName"></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#services" data-i18n="nav.services"></a>
+        <a href="#projects" data-i18n="nav.projects"></a>
+        <a href="#contact" data-i18n="nav.contact"></a>
+      </nav>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero ========== -->
+    <section class="hero">
+      <div class="wrap hero__in">
+        <svg class="hero__art" id="heroArt" viewBox="0 0 640 400" aria-hidden="true"></svg>
+        <h1 class="hero__word" data-i18n="hero.word"></h1>
+        <p class="hero__name" data-bind="name"></p>
+        <p class="hero__title mono" data-bind="title"></p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--ink" data-i18n="hero.cta"></a>
+          <a href="#" class="btn" id="pdfBtn" target="_blank" rel="noopener" data-i18n="hero.pdf"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== About ========== -->
+    <section class="section" id="about">
+      <div class="wrap about">
+        <div>
+          <h2 class="sec-title"><span data-i18n="about.title"></span><i>.</i></h2>
+          <p class="about__bio" data-bind="bio"></p>
+          <div class="stats" id="stats"></div>
+        </div>
+        <aside class="spec">
+          <div class="spec__block">
+            <h3 class="mono" data-i18n="about.codes"></h3>
+            <ul class="chips" id="codesList"></ul>
+          </div>
+          <div class="spec__block">
+            <h3 class="mono" data-i18n="about.software"></h3>
+            <ul class="chips" id="softwareList"></ul>
+          </div>
+          <div class="spec__block">
+            <h3 class="mono" data-i18n="about.sections"></h3>
+            <ul class="chips" id="sectionsList"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== Services (pastel index cards) ========== -->
+    <section class="section section--rule" id="services">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span data-i18n="services.title"></span><i>.</i></h2>
+          <p class="sec-sub" data-i18n="services.sub"></p>
+        </div>
+        <div class="cards" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== Projects ========== -->
+    <section class="section section--rule" id="projects">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="sec-title"><span data-i18n="projects.title"></span><i>.</i></h2>
+          <p class="sec-sub" data-i18n="projects.sub"></p>
+        </div>
+        <div class="filters" id="filters" role="tablist"></div>
+        <div class="grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ========== Contact ========== -->
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <h2 class="contact__word"><span data-i18n="contact.title"></span><i>.</i></h2>
+        <p class="contact__sub" data-i18n="contact.sub"></p>
+        <div class="contact__links" id="contactLinks"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in mono">
+      <span>© <span id="year2"></span> <span data-bind="name"></span></span>
+      <a href="#top" data-i18n="footer.top"></a>
+    </div>
+  </footer>
+
+  <!-- ========== Project modal ========== -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="modal__bar">
+        <span class="mono" id="mNo"></span>
+        <button class="icon-btn" id="mClose" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body" id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== Lightbox ========== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="icon-btn lb-close" id="lbClose" type="button" aria-label="Close">✕</button>
+    <button class="icon-btn lb-prev" id="lbPrev" type="button" aria-label="Previous">‹</button>
+    <figure>
+      <img id="lbImg" alt="">
+      <figcaption class="mono" id="lbCap"></figcaption>
+    </figure>
+    <button class="icon-btn lb-next" id="lbNext" type="button" aria-label="Next">›</button>
+  </div>
+
+  <script src="data/profile.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

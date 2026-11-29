@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>إضافة مشروع جديد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper:#efede8; --card:#f7f6f2; --ink:#151515; --ink-2:#5b5852; --line:rgba(21,21,21,.2); --accent:#d9482b; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font-family:"Readex Pro",system-ui,sans-serif; line-height:1.6; }
+    .wrap { max-width:900px; margin:0 auto; padding:32px 16px 80px; }
+    h1 { font-size:2.2rem; margin:0 0 4px; letter-spacing:0; }
+    h1 i { color:var(--accent); font-style:normal; }
+    p.lead { color:var(--ink-2); margin:0 0 28px; }
+    fieldset { border:1.5px solid var(--ink); background:var(--card); margin:0 0 18px; padding:18px; }
+    legend { font-weight:700; padding:0 8px; }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; }
+    .row.one { grid-template-columns:1fr; }
+    label { display:block; font-size:.85rem; color:var(--ink-2); margin-bottom:4px; }
+    label small { font-family:"JetBrains Mono",monospace; font-size:.72rem; }
+    input, select, textarea { width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); background:#fff; border-radius:2px; }
+    textarea { min-height:70px; resize:vertical; }
+    .ltr { direction:ltr; text-align:left; }
+    .hint { font-size:.8rem; color:var(--ink-2); margin:6px 0 0; }
+    button { font:inherit; cursor:pointer; border:1.5px solid var(--ink); background:var(--ink); color:var(--paper); padding:10px 22px; border-radius:2px; }
+    button.ghost { background:transparent; color:var(--ink); }
+    pre { direction:ltr; text-align:left; background:#151515; color:#e8e6e0; padding:18px; overflow:auto; font:13px/1.55 "JetBrains Mono",monospace; border-radius:2px; min-height:120px; white-space:pre; }
+    .actions { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:18px 0 12px; }
+    #msg { color:#2a7a3b; font-size:.9rem; }
+    ol { padding-inline-start:20px; color:var(--ink-2); }
+    @media (max-width:640px) { .row { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>إضافة مشروع جديد<i>.</i></h1>
+  <p class="lead">املأ البيانات، ثم انسخ الكود الناتج والصقه داخل الملف <code>data/projects.js</code> في قائمة <code>PROJECTS</code>.</p>
+
+  <form id="f" autocomplete="off">
+    <fieldset>
+      <legend>الأساسيات</legend>
+      <div class="row">
+        <div><label>اسم مجلد الصور <small>(images/projects/…)</small></label><input name="folder" class="ltr" placeholder="p10" required></div>
+        <div><label>التصنيف</label><select name="category" id="cat"></select></div>
+      </div>
+      <div class="row">
+        <div><label>اسم المشروع (عربي)</label><input name="title_ar" placeholder="مخزن معدني"></div>
+        <div><label>Project title (English)</label><input name="title_en" class="ltr" placeholder="Steel Warehouse"></div>
+      </div>
+      <div class="row">
+        <div><label>المدينة (عربي)</label><input name="location_ar" placeholder="الرياض"></div>
+        <div><label>City (English)</label><input name="location_en" class="ltr" placeholder="Riyadh"></div>
+      </div>
+      <div class="row">
+        <div><label>الدولة (عربي)</label><input name="country_ar" placeholder="السعودية"></div>
+        <div><label>Country (English)</label><input name="country_en" class="ltr" placeholder="Saudi Arabia"></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>التفاصيل الفنية</legend>
+      <div class="row">
+        <div><label>أكواد التصميم <small>(افصل بفاصلة)</small></label><input name="codes" class="ltr" placeholder="AISC 360-22, ASCE 7"></div>
+        <div><label>البرامج <small>(افصل بفاصلة)</small></label><input name="software" class="ltr" placeholder="SAP2000, IDEA StatiCa"></div>
+      </div>
+      <div class="row">
+        <div><label>القطاعات (عربي) — اختياري</label><input name="sections_ar" placeholder="قطاعات مدرفلة على الساخن"></div>
+        <div><label>Sections (English) — optional</label><input name="sections_en" class="ltr" placeholder="Hot-rolled sections"></div>
+      </div>
+      <div class="row">
+        <div><label>نطاق العمل (عربي) — اختياري</label><textarea name="scope_ar"></textarea></div>
+        <div><label>Scope of work (English) — optional</label><textarea name="scope_en" class="ltr"></textarea></div>
+      </div>
+      <div class="row">
+        <div><label>ملاحظات (عربي) — اختياري</label><textarea name="notes_ar"></textarea></div>
+        <div><label>Notes (English) — optional</label><textarea name="notes_en" class="ltr"></textarea></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>الصور</legend>
+      <p class="hint" style="margin:0 0 12px">اكتب أسماء الصور مفصولة بفاصلة، أو نطاقًا مثل <b class="ltr">02-05</b> (يعني 02.jpg حتى 05.jpg). اترك الحقل فارغًا إن لم توجد صور من هذا النوع.</p>
+      <div class="row">
+        <div><label>صورة الغلاف</label><input name="cover" class="ltr" placeholder="01"></div>
+        <div><label>النموذج التحليلي (SAP / ETABS)</label><input name="img_model" class="ltr" placeholder="01"></div>
+      </div>
+      <div class="row">
+        <div><label>النموذج المعماري / Revit</label><input name="img_architectural" class="ltr"></div>
+        <div><label>الوصلات (IDEA StatiCa)</label><input name="img_connections" class="ltr" placeholder="02-05"></div>
+      </div>
+      <div class="row">
+        <div><label>الحسابات / Excel</label><input name="img_calcs" class="ltr"></div>
+        <div><label>اللوحات</label><input name="img_drawings" class="ltr" placeholder="06-12"></div>
+      </div>
+      <div class="row one">
+        <div><label>صور من الموقع</label><input name="img_site" class="ltr"></div>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="actions">
+    <button type="button" id="copy">نسخ الكود</button>
+    <button type="button" class="ghost" id="reset">مسح النموذج</button>
+    <span id="msg"></span>
+  </div>
+  <pre id="out"></pre>
+
+  <h3>بعد النسخ:</h3>
+  <ol>
+    <li>افتح <code>data/projects.js</code> وابحث عن السطر <code>window.PROJECTS = [</code></li>
+    <li>الصق الكود مباشرة بعد هذا السطر ليظهر المشروع أولًا (أو قبل <code>];</code> الأخيرة ليظهر آخرًا).</li>
+    <li>ارفع مجلد الصور <code>images/projects/<span id="folderEcho">p10</span></code> مع الملف المعدّل.</li>
+  </ol>
+</div>
+
+<script src="../data/projects.js"></script>
+<script>
+  const f = document.getElementById("f");
+  const out = document.getElementById("out");
+  const cats = window.CATEGORIES || {};
+  document.getElementById("cat").innerHTML = Object.entries(cats)
+    .map(([k, v]) => `<option value="${k}">${v.ar} — ${v.en}</option>`).join("");
+
+  const q = (s) => JSON.stringify(s.trim());
+  const list = (s) => s.split(",").map((x) => x.trim()).filter(Boolean);
+  function files(s) {
+    const res = [];
+    list(s).forEach((part) => {
+      const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+      if (m) {
+        const w = m[1].length;
+        for (let i = +m[1]; i <= +m[2]; i++) res.push(String(i).padStart(w, "0") + ".jpg");
+      } else {
+        res.push(/\.\w+$/.test(part) ? part : part + ".jpg");
+      }
+    });
+    return res;
+  }
+  const pair = (ar, en) => `{ ar: ${q(ar)}, en: ${q(en)} }`;
+
+  function build() {
+    const d = Object.fromEntries(new FormData(f));
+    const folder = (d.folder || "p10").trim();
+    document.getElementById("folderEcho").textContent = folder;
+    const L = [];
+    L.push("  {");
+    L.push(`    folder: ${q("images/projects/" + folder)},`);
+    if (d.cover.trim()) L.push(`    cover: ${q(files(d.cover)[0])},`);
+    L.push(`    category: ${q(d.category || "")},`);
+    L.push(`    title:    ${pair(d.title_ar, d.title_en)},`);
+    L.push(`    location: ${pair(d.location_ar, d.location_en)},`);
+    L.push(`    country:  ${pair(d.country_ar, d.country_en)},`);
+    L.push(`    codes: [${list(d.codes).map(q).join(", ")}],`);
+    if (d.sections_ar.trim() || d.sections_en.trim()) L.push(`    sections: ${pair(d.sections_ar, d.sections_en)},`);
+    if (d.scope_ar.trim() || d.scope_en.trim()) L.push(`    scope: ${pair(d.scope_ar, d.scope_en)},`);
+    if (d.notes_ar.trim() || d.notes_en.trim()) L.push(`    notes: ${pair(d.notes_ar, d.notes_en)},`);
+    L.push(`    software: [${list(d.software).map(q).join(", ")}],`);
+    L.push("    images: {");
+    ["model", "architectural", "connections", "calcs", "drawings", "site"].forEach((g) => {
+      const arr = files(d["img_" + g] || "");
+      if (arr.length) L.push(`      ${(g + ":").padEnd(14)} [${arr.map((x) => JSON.stringify(x)).join(", ")}],`);
+    });
+    L.push("    },");
+    L.push("  },");
+    out.textContent = L.join("\n");
+  }
+
+  f.addEventListener("input", build);
+  document.getElementById("reset").addEventListener("click", () => { f.reset(); build(); });
+  document.getElementById("copy").addEventListener("click", async () => {
+    const msg = document.getElementById("msg");
+    try { await navigator.clipboard.writeText(out.textContent); msg.textContent = "تم النسخ ✓"; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(out);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "حدد الكود واضغط Ctrl+C";
+    }
+    setTimeout(() => (msg.textContent = ""), 2500);
+  });
+  build();
+</script>
+</body>
+</html>
