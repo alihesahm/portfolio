@@ -16,6 +16,8 @@
       "nav.services": "Services", "nav.projects": "Projects", "nav.about": "About", "nav.contact": "Contact",
       "hero.word": "portfolio",
       "hero.cta": "View projects", "hero.pdf": "Download PDF",
+      "side.spec": "Specialisation", "side.specVal": "Steel structures",
+      "side.scope": "Scope", "side.scopeVal": "Analysis · Connections · Drawings", "side.regions": "Countries",
       "services.title": "what i do",
       "services.sub": "From the analytical model to the last bolt — a complete steel design workflow.",
       "projects.title": "selected work",
@@ -39,6 +41,8 @@
       "nav.services": "الخدمات", "nav.projects": "المشاريع", "nav.about": "نبذة", "nav.contact": "تواصل",
       "hero.word": "ملف الأعمال",
       "hero.cta": "استعرض المشاريع", "hero.pdf": "تحميل الملف PDF",
+      "side.spec": "التخصص", "side.specVal": "المنشآت المعدنية",
+      "side.scope": "نطاق العمل", "side.scopeVal": "تحليل · وصلات · لوحات تنفيذ", "side.regions": "الدول",
       "services.title": "ماذا أقدّم",
       "services.sub": "من النموذج التحليلي حتى آخر مسمار — دورة تصميم متكاملة للمنشآت المعدنية.",
       "projects.title": "مشاريع مختارة",
@@ -171,13 +175,33 @@
     });
   }
 
+  /* ---------- Figures derived from the data ---------- */
+  const allCodes = () => [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
+  function allCountries() {
+    const seen = new Map();   // keyed by English name, holds the { ar, en } value
+    PROJECTS.forEach((p) => { if (p.country) seen.set(p.country.en || p.country, p.country); });
+    return [...seen.values()];
+  }
+
+  /* ---------- Hero extras ---------- */
+  function renderHero() {
+    $("#heroBlock").innerHTML = [
+      ["side.spec", t("side.specVal")],
+      ["side.scope", t("side.scopeVal")],
+      ["side.regions", allCountries().map(L).join(" · ")],
+    ].map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("");
+    $("#heroStats").innerHTML = [
+      [PROJECTS.length, "stat.projects"],
+      [allCountries().length, "stat.countries"],
+      [allCodes().length, "stat.codes"],
+    ].map(([n, k]) => `<div class="hero__stat"><b>${pad(n)}</b><span>${esc(t(k))}</span></div>`).join("");  }
+
   /* ---------- About ---------- */
   function renderAbout() {
-    const codes = [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
-    const countries = new Set(PROJECTS.map((p) => p.country && (p.country.en || p.country)).filter(Boolean));
+    const codes = allCodes();
     const stats = [
       [PROJECTS.length, "stat.projects"],
-      [countries.size, "stat.countries"],
+      [allCountries().length, "stat.countries"],
       [codes.length, "stat.codes"],
       [(P.software || []).length, "stat.software"],
     ];
@@ -339,11 +363,26 @@
     line(a.rX, a.rY, b.rX, b.rY);
     line(a.rb, a.gY, b.rb, b.gY, "thin");
     line(a.lb, a.gY, b.lb, b.gY, "thin");
-    [1 / 3, 2 / 3].forEach((k) => {         // purlins + side girts
-      line(a.lb + (a.rX - a.lb) * k, a.eY + (a.rY - a.eY) * k, b.lb + (b.rX - b.lb) * k, b.eY + (b.rY - b.eY) * k, "thin");
-      line(a.rX + (a.rb - a.rX) * k, a.rY + (a.eY - a.rY) * k, b.rX + (b.rb - b.rX) * k, b.rY + (b.eY - b.rY) * k, "thin");
-      line(a.rb, a.gY - EAVE * k, b.rb, b.gY - EAVE * k, "thin");
+    // purlins, one segment per bay; the crane installs the ones in PENDING_BAYS
+    const PENDING_BAYS = [2, 3, 4];
+    const pending = [];
+    [1 / 3, 2 / 3].forEach((k, ki) => {
+      line(a.rb, a.gY - EAVE * k, b.rb, b.gY - EAVE * k, "thin");   // side girts
+      for (let j = 0; j < BAYS; j++) {
+        const f = frame(j);
+        [[f.lb + (f.rX - f.lb) * k, f.eY + (f.rY - f.eY) * k],
+         [f.rX + (f.rb - f.rX) * k, f.rY + (f.eY - f.rY) * k]].forEach(([x, y], side) => {
+          if (!PENDING_BAYS.includes(j)) return line(x, y, x + DX, y + DY, "thin");
+          const el = document.createElementNS(NS, "line");
+          el.setAttribute("x1", x); el.setAttribute("y1", y);
+          el.setAttribute("x2", x + DX); el.setAttribute("y2", y + DY);
+          el.setAttribute("class", "ghost");
+          svg.appendChild(el);
+          pending.push({ el, x1: x, y1: y, x2: x + DX, y2: y + DY, order: j * 4 + side * 2 + ki });
+        });
+      }
     });
+    pending.sort((p, q) => p.order - q.order);   // front bay first, left slope before right
     [[0, 1], [BAYS - 1, BAYS]].forEach(([i, j]) => {   // wall + roof bracing
       const f = frame(i), g = frame(j);
       line(f.rb, f.gY, g.rb, g.eY, "hl");
@@ -362,11 +401,107 @@
     line(M1, TOP, 22, TOP); line(M1, JB, 22, JB); line(22, TOP, 22, JB);
     line(26, JB, 26, 76); line(52, JB, 52, 76); line(26, 76, 52, 76);
     line(95, 8, 330, TOP, "thin"); line(95, 8, 30, TOP, "thin");
-    const HX = 256;                          // hook + hanging beam
-    line(HX, JB, HX, 150);
-    line(HX, 150, HX - 36, 162, "thin"); line(HX, 150, HX + 36, 162, "thin");
-    line(HX - 42, 162, HX + 42, 162, "hl"); line(HX - 42, 168, HX + 42, 168, "hl");
-    line(HX - 42, 162, HX - 42, 168, "hl"); line(HX + 42, 162, HX + 42, 168, "hl");
+    // moving parts: trolley, hoist cable, slings and the member being lifted
+    const live = document.createElementNS(NS, "g");
+    live.setAttribute("class", "live");
+    live.innerHTML = '<rect class="trolley"/><line class="cable"/><line class="sling"/><line class="sling"/><line class="load"/>';
+    svg.appendChild(live);
+    const [slingA, slingB] = live.querySelectorAll(".sling");
+    runCrane({
+      trolley: live.querySelector(".trolley"), cable: live.querySelector(".cable"),
+      slingA, slingB, load: live.querySelector(".load"),
+    }, pending, JB);
+
+    // drafting callouts: target point -> elbow -> label
+    const callout = (tx, ty, ex, ey, label, anchor) => {
+      const g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "callout");
+      const shoulder = anchor === "end" ? ex - 14 : ex + 14;
+      g.innerHTML =
+        `<circle cx="${tx}" cy="${ty}" r="2.2"/>` +
+        `<line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}"/>` +
+        `<line x1="${ex}" y1="${ey}" x2="${shoulder}" y2="${ey}"/>` +
+        `<text x="${anchor === "end" ? shoulder - 4 : shoulder + 4}" y="${ey + 3}" text-anchor="${anchor}">${label}</text>`;
+      svg.appendChild(g);
+    };
+    const f0 = frame(0), f5 = frame(BAYS - 1), f6 = frame(BAYS);
+    callout(M1, 118, 66, 104, "TOWER CRANE", "end");
+    callout((f0.lb + f0.rX) / 2, (f0.eY + f0.rY) / 2, 232, 112, "PORTAL FRAME", "end");
+    callout(a.lb + (b.rX - a.lb) * 0.55, a.eY + (b.rY - a.eY) * 0.55 - 6, 400, 96, "ROOF PURLINS", "start");
+    callout((f5.rb + f6.rb) / 2, (f5.gY + f6.eY) / 2 + 6, 600, 104, "X-BRACING", "end");
+  }
+
+  /* ---------- Crane loop: lift a purlin, carry it, set it, go back ---------- */
+  function runCrane(el, pending, JB) {
+    const REST = 128, HIGH = 140, LOW = 330, SLING = 12;
+    const PH = [1400, 1900, 1500, 700, 1100, 1700, 900];   // lift, travel, lower, set, raise, return, drop
+    const CYCLE = PH.reduce((s, d) => s + d, 0);
+    const HOLD = 2600;                                      // pause once the roof is complete
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const mix = (p, q, t) => p + (q - p) * t;
+    const set = (node, attrs) => { for (const k in attrs) node.setAttribute(k, attrs[k]); };
+    const hanging = (x, hy, len) => [x - len / 2, hy + SLING, x + len / 2, hy + SLING];
+
+    function pose(x, hy, member) {
+      set(el.trolley, { x: x - 7, y: JB, width: 14, height: 5 });
+      set(el.cable, { x1: x, y1: JB + 5, x2: x, y2: hy });
+      [el.slingA, el.slingB, el.load].forEach((n) => { n.style.display = member ? "" : "none"; });
+      if (!member) return;
+      const [x1, y1, x2, y2] = member;
+      set(el.load, { x1, y1, x2, y2 });
+      set(el.slingA, { x1: x, y1: hy, x2: x1, y2: y1 });
+      set(el.slingB, { x1: x, y1: hy, x2, y2 });
+    }
+
+    if (!pending.length || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      pending.forEach((p) => p.el.setAttribute("class", "thin"));
+      return pose(REST, HIGH, hanging(REST, HIGH, 36));
+    }
+
+    let idx = 0, start = null, last = 0, visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(el.trolley.ownerSVGElement);
+    }
+
+    function tick(now) {
+      if (start === null) { start = now; last = now; }
+      const gap = now - last;
+      last = now;
+      if (!visible || gap > 250) start += gap;   // freeze while off screen or in a background tab
+      let e = now - start;
+
+      if (idx >= pending.length) {               // roof complete: hold, then clear and start again
+        if (e < HOLD) { pose(REST, LOW, null); return requestAnimationFrame(tick); }
+        pending.forEach((p) => p.el.setAttribute("class", "ghost"));
+        idx = 0; start = now; e = 0;
+      }
+      if (e >= CYCLE) { idx++; start = now; return requestAnimationFrame(tick); }
+
+      const s = pending[idx];
+      const mx = (s.x1 + s.x2) / 2, my = (s.y1 + s.y2) / 2;
+      const len = Math.hypot(s.x2 - s.x1, s.y2 - s.y1), setY = my - SLING;
+      let ph = 0;
+      while (e >= PH[ph]) e -= PH[ph++];
+      const t = ease(e / PH[ph]);
+
+      switch (ph) {
+        case 0: { const hy = mix(LOW, HIGH, t); pose(REST, hy, hanging(REST, hy, len)); break; }
+        case 1: { const x = mix(REST, mx, t); pose(x, HIGH, hanging(x, HIGH, len)); break; }
+        case 2: {
+          const hy = mix(HIGH, setY, t), h = hanging(mx, hy, len);
+          pose(mx, hy, [mix(h[0], s.x1, t), mix(h[1], s.y1, t), mix(h[2], s.x2, t), mix(h[3], s.y2, t)]);
+          break;
+        }
+        case 3: if (s.el.getAttribute("class") === "ghost") s.el.setAttribute("class", "placed"); pose(mx, setY, null); break;
+        case 4: pose(mx, mix(setY, HIGH, t), null); break;
+        case 5: pose(mix(mx, REST, t), HIGH, null); break;
+        default: pose(REST, mix(HIGH, LOW, t), null);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    pose(REST, HIGH, null);
+    setTimeout(() => requestAnimationFrame(tick), 2000);   // begin once the drawing has appeared
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -399,6 +534,7 @@
   /* ---------- Render + events ---------- */
   function renderAll() {
     renderStatic();
+    renderHero();
     renderServices();
     renderFilters();
     renderProjects();

@@ -90,6 +90,8 @@ button { font: inherit; color: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
+  display: flex; flex-direction: column;
+  min-height: calc(100svh - 64px);
   border-bottom: 1px solid var(--line);
   background-image:
     linear-gradient(var(--line) 1px, transparent 1px),
@@ -101,8 +103,47 @@ button { font: inherit; color: inherit; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse at 50% 35%, transparent 30%, var(--paper) 78%);
 }
-.hero__in { position: relative; z-index: 1; padding-top: 40px; padding-bottom: 72px; text-align: center; }
-.hero__art { width: min(640px, 100%); height: auto; margin: 0 auto -6%; display: block; overflow: visible; }
+.hero__in {
+  position: relative; z-index: 1; flex: 1; width: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 20px; padding-bottom: 36px; text-align: center;
+}
+
+/* side panels — drawing title block + quick numbers (wide screens only) */
+.hero__side { position: absolute; top: 56px; width: 220px; text-align: start; }
+.hero__side--start { inset-inline-start: var(--gutter); }
+.hero__side--end { inset-inline-end: var(--gutter); text-align: end; }
+.hero__side[hidden] { display: none; }
+dl.hero__side { margin: 0; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--card) 85%, transparent); }
+dl.hero__side > div { padding: 10px 14px; }
+dl.hero__side > div + div { border-top: 1px dashed var(--line-strong); }
+dl.hero__side dt { font-family: var(--mono); font-size: .66rem; color: var(--ink-2); text-transform: uppercase; }
+dl.hero__side dd { margin: 2px 0 0; font-size: .9rem; font-weight: 500; line-height: 1.45; }
+.hero__stat { padding: 10px 0; border-bottom: 1px solid var(--line-strong); }
+.hero__stat:first-child { padding-top: 0; }
+.hero__stat b { display: block; font-size: 2.6rem; line-height: 1; font-weight: 700; letter-spacing: -.04em; }
+.hero__stat span { font-family: var(--mono); font-size: .7rem; color: var(--ink-2); text-transform: uppercase; }
+
+/* crane loop: planned purlins are dashed, installed ones flash then settle */
+.hero__art .ghost { stroke: var(--ink-2); stroke-width: .7; stroke-dasharray: 2.5 2.5; opacity: .55; }
+.hero__art .placed { stroke-width: .7; opacity: .7; animation: placed 1.6s ease-out; }
+@keyframes placed {
+  0% { stroke: var(--accent); stroke-width: 2.4; opacity: 1; }
+  100% { stroke: var(--ink); stroke-width: .7; opacity: .7; }
+}
+.hero__art .live { opacity: 0; animation: fade .6s ease 1.8s forwards; }
+.hero__art .trolley { fill: var(--ink); }
+.hero__art .sling { stroke-width: .7; }
+.hero__art .load { stroke: var(--accent); stroke-width: 2.6; }
+
+/* drawing callouts */
+.hero__art .callout { opacity: 0; animation: fade .6s ease 2.2s forwards; }
+.hero__art .callout line { stroke: var(--ink-2); stroke-width: .6; }
+.hero__art .callout circle { fill: var(--accent); stroke: none; }
+.hero__art .callout text { font: 500 10px var(--mono); fill: var(--ink-2); letter-spacing: .04em; }
+@keyframes fade { to { opacity: 1; } }
+/* sized by viewport height too, so drawing → buttons fit on short laptop screens */
+.hero__art { width: min(640px, 100%, calc(70svh - 80px)); height: auto; margin: 0 auto -6%; display: block; overflow: visible; }
 .hero__art line, .hero__art path, .hero__art polyline { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
 .hero__art .thin { stroke-width: .7; opacity: .7; }
 .hero__art .hl { stroke: var(--accent); stroke-width: 1.6; }
@@ -112,14 +153,14 @@ button { font: inherit; color: inherit; }
 .hero__word {
   position: relative;
   margin: 0;
-  font-size: clamp(64px, 15vw, 196px);
+  font-size: clamp(64px, min(15vw, 21svh), 196px);
   line-height: .9;
   font-weight: 700;
   letter-spacing: -.055em;
   text-transform: lowercase;
 }
 .hero__word::after { content: "."; color: var(--accent); }
-[dir="rtl"] .hero__word { font-size: clamp(56px, 12vw, 160px); line-height: 1.15; }
+[dir="rtl"] .hero__word { font-size: clamp(56px, min(12vw, 17svh), 160px); line-height: 1.15; }
 .hero__name { margin: 18px 0 2px; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 600; }
 .hero__title { margin: 0; color: var(--ink-2); font-size: .85rem; }
 .hero__cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
@@ -331,6 +372,9 @@ button { font: inherit; color: inherit; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1240px) {
+  .hero__side { display: none; }
+}
 @media (max-width: 1000px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
   .grid { grid-template-columns: repeat(2, 1fr); }
@@ -340,6 +384,8 @@ button { font: inherit; color: inherit; }
 @media (max-width: 720px) {
   .nav { display: none; }
   .lang { margin-inline-start: auto; }
+  .hero__art .callout { display: none; }
+  .hero { min-height: 0; }
   .grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat { padding-bottom: 16px; }
@@ -367,4 +413,4 @@ button { font: inherit; color: inherit; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
   .hero__art .draw { stroke-dashoffset: 0; }
-}
+  .hero__art .callout, .hero__art .live { opacity: 1; }}
