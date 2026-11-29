@@ -143,7 +143,7 @@ dl.hero__side dd { margin: 2px 0 0; font-size: .9rem; font-weight: 500; line-hei
 .hero__art .callout text { font: 500 10px var(--mono); fill: var(--ink-2); letter-spacing: .04em; }
 @keyframes fade { to { opacity: 1; } }
 /* sized by viewport height too, so drawing → buttons fit on short laptop screens */
-.hero__art { width: min(640px, 100%, calc(70svh - 80px)); height: auto; margin: 0 auto -6%; display: block; overflow: visible; }
+.hero__art { width: min(640px, 100%, calc(70svh - 80px)); height: auto; margin: 0 auto -6%; display: block; overflow: visible; direction: ltr; }
 .hero__art line, .hero__art path, .hero__art polyline { fill: none; stroke: var(--ink); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
 .hero__art .thin { stroke-width: .7; opacity: .7; }
 .hero__art .hl { stroke: var(--accent); stroke-width: 1.6; }

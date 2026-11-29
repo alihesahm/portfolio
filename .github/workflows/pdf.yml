@@ -1,0 +1,51 @@
+# يعيد إنشاء ملفي الـ PDF تلقائيًا كلما تغيّرت بيانات الموقع أو الصور.
+# Rebuilds files/portfolio-en.pdf and files/portfolio-ar.pdf whenever the site data changes,
+# commits them back to main, and GitHub Pages republishes the site.
+# Can also be run by hand: Actions → "Build PDF" → Run workflow.
+name: Build PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/**"
+      - "images/**"
+      - "print.html"
+      - "css/print.css"
+      - "js/print.js"
+      - "js/drawing.js"
+      - "tools/make-pdf.sh"
+      - ".github/workflows/pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate PDFs
+        run: bash tools/make-pdf.sh
+
+      - name: Commit PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files/portfolio-en.pdf files/portfolio-ar.pdf
+          if git diff --cached --quiet; then echo "PDFs unchanged"; exit 0; fi
+          git commit -m "Update portfolio PDFs"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Republish GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

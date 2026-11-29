@@ -29,11 +29,13 @@ window.PROFILE = {
     phone: "+967 781 044 077",   // مثال: "+20 100 000 0000"
     whatsapp: "967735483011",    // رقم بدون + أو مسافات، مثال: "201000000000"
     linkedin: "",                // رابط حسابك على لينكدإن
+    website: "https://alihesahm.github.io/portfolio/",   // رابط الموقع (يظهر في ملف الـ PDF)
     location: "",                // مثال: { ar: "القاهرة، مصر", en: "Cairo, Egypt" }
   },
 
-  /* ملف الـ PDF الكامل للتحميل (اتركه "" لإخفاء الزر) */
-  pdf: "files/portfolio.pdf",
+  /* ملف الـ PDF للتحميل — نسخة لكل لغة (اتركه "" لإخفاء الزر)
+     لإعادة إنشائه بعد إضافة مشروع: bash tools/make-pdf.sh  (انظر README) */
+  pdf: { ar: "files/portfolio-ar.pdf", en: "files/portfolio-en.pdf" },
 
   /* الخدمات — تظهر كبطاقات ملونة مرقمة 01 02 03 04 */
   services: [
