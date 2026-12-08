@@ -14,6 +14,8 @@
   const I18N = {
     en: {
       "nav.services": "Services", "nav.projects": "Projects", "nav.about": "About", "nav.contact": "Contact",
+      "a11y.skip": "Skip to content", "a11y.nav": "Main", "a11y.lang": "Switch language to Arabic",
+      "a11y.close": "Close", "a11y.prev": "Previous image", "a11y.next": "Next image", "a11y.viewer": "Image viewer",
       "hero.word": "portfolio",
       "hero.cta": "View projects", "hero.pdf": "Download PDF",
       "side.spec": "Specialisation", "side.specVal": "Steel structures",
@@ -39,6 +41,8 @@
     },
     ar: {
       "nav.services": "الخدمات", "nav.projects": "المشاريع", "nav.about": "نبذة", "nav.contact": "تواصل",
+      "a11y.skip": "تخطَّ إلى المحتوى", "a11y.nav": "القائمة الرئيسية", "a11y.lang": "التبديل إلى الإنجليزية",
+      "a11y.close": "إغلاق", "a11y.prev": "الصورة السابقة", "a11y.next": "الصورة التالية", "a11y.viewer": "عارض الصور",
       "hero.word": "ملف الأعمال",
       "hero.cta": "استعرض المشاريع", "hero.pdf": "تحميل الملف PDF",
       "side.spec": "التخصص", "side.specVal": "المنشآت المعدنية",
@@ -115,6 +119,7 @@
   /* ---------- Static text ---------- */
   function renderStatic() {
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
     document.querySelectorAll("[data-bind]").forEach((el) => { el.textContent = L(P[el.dataset.bind]); });
     $("#year2").textContent = new Date().getFullYear();
     const pdfBtn = $("#pdfBtn");
@@ -320,10 +325,32 @@
     if (!gallery.length) return;
     lbIndex = (i + gallery.length) % gallery.length;
     $("#lbImg").src = gallery[lbIndex].src;
+    $("#lbImg").alt = gallery[lbIndex].cap;
     $("#lbCap").textContent = `${gallery[lbIndex].cap}  ·  ${frac(lbIndex + 1, gallery.length)}`;
-    lb.hidden = false;
+    if (lb.hidden) {                       // first open: remember the opener, move focus inside
+      lbOpener = document.activeElement;
+      lb.hidden = false;
+      $("#lbClose").focus({ preventScroll: true });
+    }
   }
-  const hideLb = () => { lb.hidden = true; $("#lbImg").removeAttribute("src"); };
+  let lbOpener = null;
+  const hideLb = () => {
+    lb.hidden = true;
+    $("#lbImg").removeAttribute("src");
+    if (lbOpener && document.contains(lbOpener)) lbOpener.focus({ preventScroll: true });
+    lbOpener = null;
+  };
+
+  /* keep Tab / Shift+Tab inside an open dialog */
+  function trapTab(e, box) {
+    const items = [...box.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((n) => n.offsetParent !== null || n === document.activeElement);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
 
   /* ---------- Hero drawing (js/drawing.js) + live crane ---------- */
   function drawHero() {
@@ -496,6 +523,11 @@
   });
 
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") {
+      if (!lb.hidden) trapTab(e, lb);
+      else if (!modal.hidden) trapTab(e, modal);
+      return;
+    }
     if (!lb.hidden) {
       if (e.key === "Escape") hideLb();
       else if (e.key === "ArrowRight") showLb(lbIndex + (lang === "ar" ? -1 : 1));

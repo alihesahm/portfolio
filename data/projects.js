@@ -32,7 +32,7 @@ window.CATEGORIES = {
 window.PROJECTS = [
   {
     folder: "images/projects/p01",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "extension",
     title:    { ar: "تعلية أدوار معدنية", en: "Vertical Floor Extension" },
     location: { ar: "القاهرة", en: "Cairo" },
@@ -41,15 +41,15 @@ window.PROJECTS = [
     sections: { ar: "قطاعات مجمعة (Built-up) من صلب ST 37", en: "Built-up sections, steel grade ST 37" },
     software: ["SAP2000", "IDEA StatiCa"],
     images: {
-      model:       ["01.jpg"],
-      connections: ["02.jpg", "03.jpg", "04.jpg", "05.jpg"],
-      drawings:    ["06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg"],
+      model:       ["01.webp"],
+      connections: ["02.webp", "03.webp", "04.webp", "05.webp"],
+      drawings:    ["06.webp", "07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp", "13.webp"],
     },
   },
 
   {
     folder: "images/projects/p02",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "stairs",
     title:    { ar: "سلالم معدنية", en: "Steel Stairs" },
     location: { ar: "القاهرة", en: "Cairo" },
@@ -58,14 +58,14 @@ window.PROJECTS = [
     sections: { ar: "قطاعات مدرفلة على الساخن", en: "Hot-rolled sections" },
     software: ["SAP2000"],
     images: {
-      model:    ["01.jpg"],
-      drawings: ["02.jpg", "03.jpg", "04.jpg"],
+      model:    ["01.webp"],
+      drawings: ["02.webp", "03.webp", "04.webp"],
     },
   },
 
   {
     folder: "images/projects/p03",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "extension",
     title:    { ar: "تعلية أدوار — قطاعات خفيفة", en: "Light-Gauge Floor Extension" },
     location: { ar: "القاهرة", en: "Cairo" },
@@ -78,15 +78,15 @@ window.PROJECTS = [
     },
     software: ["SAP2000", "IDEA StatiCa"],
     images: {
-      model:       ["01.jpg"],
-      connections: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg"],
-      drawings:    ["07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg"],
+      model:       ["01.webp"],
+      connections: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
+      drawings:    ["07.webp", "08.webp", "09.webp", "10.webp", "11.webp"],
     },
   },
 
   {
     folder: "images/projects/p04",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "industrial",
     title:    { ar: "مخزن استراتيجي", en: "Strategic Warehouse" },
     location: { ar: "القاهرة", en: "Cairo" },
@@ -95,14 +95,14 @@ window.PROJECTS = [
     sections: { ar: "قطاعات مجمعة (Built-up)", en: "Built-up sections" },
     software: ["SAP2000"],
     images: {
-      model:    ["01.jpg"],
-      drawings: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg"],
+      model:    ["01.webp"],
+      drawings: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp", "09.webp"],
     },
   },
 
   {
     folder: "images/projects/p05",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "stairs",
     title:    { ar: "سلالم مع جسر معدني", en: "Stairs with Steel Bridge" },
     location: { ar: "أسيوط", en: "Assiut" },
@@ -115,15 +115,15 @@ window.PROJECTS = [
     },
     software: ["SAP2000", "IDEA StatiCa", "Excel"],
     images: {
-      model:       ["01.jpg"],
-      connections: ["02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg"],
-      calcs:       ["08.jpg", "09.jpg"],
+      model:       ["01.webp"],
+      connections: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp"],
+      calcs:       ["08.webp", "09.webp"],
     },
   },
 
   {
     folder: "images/projects/p06",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "buildings",
     title:    { ar: "مبنى Bent House المعدني", en: "Steel Bent House" },
     location: { ar: "دبي", en: "Dubai" },
@@ -136,14 +136,14 @@ window.PROJECTS = [
     },
     software: ["ETABS", "Revit"],
     images: {
-      model:         ["01.jpg", "02.jpg", "05.jpg"],
-      architectural: ["03.jpg", "04.jpg"],
+      model:         ["01.webp", "02.webp", "05.webp"],
+      architectural: ["03.webp", "04.webp"],
     },
   },
 
   {
     folder: "images/projects/p07",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "industrial",
     title:    { ar: "قاعة أفراح", en: "Wedding Hall" },
     location: { ar: "حضرموت", en: "Hadramout" },
@@ -156,15 +156,15 @@ window.PROJECTS = [
     },
     software: ["SAP2000", "IDEA StatiCa"],
     images: {
-      model:       ["01.jpg"],
-      connections: ["02.jpg", "03.jpg", "04.jpg", "05.jpg"],
-      drawings:    ["06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg"],
+      model:       ["01.webp"],
+      connections: ["02.webp", "03.webp", "04.webp", "05.webp"],
+      drawings:    ["06.webp", "07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp", "13.webp", "14.webp", "15.webp"],
     },
   },
 
   {
     folder: "images/projects/p08",
-    cover: "01.jpg",
+    cover: "01.webp",
     category: "buildings",
     title:    { ar: "مظلة معدنية", en: "Steel Canopy" },
     location: { ar: "دبي", en: "Dubai" },
@@ -174,14 +174,14 @@ window.PROJECTS = [
     scope: { ar: "النمذجة وتصميم العناصر.", en: "Modelling and member design." },
     software: ["SAP2000"],
     images: {
-      model:         ["01.jpg"],
-      architectural: ["02.jpg"],
+      model:         ["01.webp"],
+      architectural: ["02.webp"],
     },
   },
 
   {
     folder: "images/projects/p09",
-    cover: "02.jpg",
+    cover: "02.webp",
     category: "stairs",
     title:    { ar: "جسر مشاة معدني", en: "Pedestrian Steel Bridge" },
     location: { ar: "القاهرة", en: "Cairo" },
@@ -190,10 +190,10 @@ window.PROJECTS = [
     scope: { ar: "النمذجة وتصميم العناصر.", en: "Modelling and member design." },
     software: ["SAP2000", "IDEA StatiCa"],
     images: {
-      architectural: ["01.jpg"],
-      model:         ["02.jpg"],
-      connections:   ["03.jpg", "04.jpg", "05.jpg", "06.jpg"],
-      drawings:      ["07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
+      architectural: ["01.webp"],
+      model:         ["02.webp"],
+      connections:   ["03.webp", "04.webp", "05.webp", "06.webp"],
+      drawings:      ["07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp"],
     },
   },
 ];

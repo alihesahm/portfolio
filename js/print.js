@@ -51,7 +51,9 @@
   // "03 / 25" kept left-to-right inside Arabic text (LRI … PDI)
   const frac = (a, b) => `\u2066${pad(a)} / ${pad(b)}\u2069`;
   const sep = lang === "ar" ? "، " : ", ";
-  const imgSrc = (p, file) => (/^(https?:)?\/\//.test(file) || file.includes("/") ? file : `${p.folder}/${file}`);
+  const rawSrc = (p, file) => (/^(https?:)?\/\//.test(file) || file.includes("/") ? file : `${p.folder}/${file}`);
+  // PDFs can embed JPEG as-is but WebP gets re-encoded (≈2× bigger), so prefer a .jpg twin when one exists.
+  const imgSrc = (p, file) => rawSrc(p, file).replace(/\.webp$/i, ".jpg");
   const tags = (arr) => (arr && arr.length ? `<ul class="tags">${arr.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : "");
   const name = L(P.name);
   const c = P.contact || {};
@@ -189,6 +191,11 @@
     </div>`, T.contact);
 
   document.getElementById("doc").innerHTML = pages.join("");
+  document.querySelectorAll("#doc img").forEach((img) => {   // no .jpg twin → fall back to the .webp file
+    const back = () => { if (/\.jpg$/i.test(img.src) && !img.dataset.fb) { img.dataset.fb = "1"; img.src = img.src.replace(/\.jpg$/i, ".webp"); } };
+    img.addEventListener("error", back);
+    if (img.complete && !img.naturalWidth) back();
+  });
   if (window.drawSteelFrame) window.drawSteelFrame(document.getElementById("coverArt"), { animate: false });
   document.title = `${name} — ${T.doc}`;
 
