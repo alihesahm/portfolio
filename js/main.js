@@ -1,5 +1,5 @@
 /* =========================================================
-   Steel Structures Portfolio — behaviour
+   Structural Design Portfolio — behaviour
    Content lives in data/profile.js and data/projects.js;
    this file only renders it. No build step, no libraries.
    ========================================================= */
@@ -18,14 +18,14 @@
       "a11y.close": "Close", "a11y.prev": "Previous image", "a11y.next": "Next image", "a11y.viewer": "Image viewer",
       "hero.word": "portfolio",
       "hero.cta": "View projects", "hero.pdf": "Download PDF",
-      "side.spec": "Specialisation", "side.specVal": "Steel structures",
-      "side.scope": "Scope", "side.scopeVal": "Analysis · Connections · Drawings", "side.regions": "Countries",
+      "side.spec": "Specialisation",
+      "side.scope": "Scope", "side.regions": "Countries",
       "services.title": "what i do",
-      "services.sub": "From the analytical model to the last bolt — a complete steel design workflow.",
+      "services.sub": "From the analytical model to the last bolt — a complete structural design workflow.",
       "projects.title": "selected work",
       "projects.sub": "Open any project to browse its analytical model, connections and drawings.",
       "filter.all": "All",
-      "about.title": "about", "about.codes": "Design codes", "about.software": "Software", "about.sections": "Section types",
+      "about.title": "about", "about.codes": "Design codes", "about.software": "Software",
       "stat.projects": "Projects", "stat.countries": "Countries", "stat.codes": "Design codes", "stat.software": "Software tools",
       "contact.title": "let's build",
       "contact.sub": "Have a steel structure to design, check or optimise? Let's talk.",
@@ -45,14 +45,14 @@
       "a11y.close": "إغلاق", "a11y.prev": "الصورة السابقة", "a11y.next": "الصورة التالية", "a11y.viewer": "عارض الصور",
       "hero.word": "ملف الأعمال",
       "hero.cta": "استعرض المشاريع", "hero.pdf": "تحميل الملف PDF",
-      "side.spec": "التخصص", "side.specVal": "المنشآت المعدنية",
-      "side.scope": "نطاق العمل", "side.scopeVal": "تحليل · وصلات · لوحات تنفيذ", "side.regions": "الدول",
+      "side.spec": "التخصص",
+      "side.scope": "نطاق العمل", "side.regions": "الدول",
       "services.title": "ماذا أقدّم",
-      "services.sub": "من النموذج التحليلي حتى آخر مسمار — دورة تصميم متكاملة للمنشآت المعدنية.",
+      "services.sub": "من النموذج التحليلي حتى آخر مسمار — دورة تصميم إنشائي متكاملة.",
       "projects.title": "مشاريع مختارة",
       "projects.sub": "افتح أي مشروع لاستعراض النموذج التحليلي والوصلات واللوحات.",
       "filter.all": "الكل",
-      "about.title": "نبذة عني", "about.codes": "أكواد التصميم", "about.software": "البرامج", "about.sections": "أنواع القطاعات",
+      "about.title": "نبذة عني", "about.codes": "أكواد التصميم", "about.software": "البرامج",
       "stat.projects": "مشاريع", "stat.countries": "دول", "stat.codes": "أكواد تصميم", "stat.software": "برامج هندسية",
       "contact.title": "لنبنِ معًا",
       "contact.sub": "لديك منشأ معدني تريد تصميمه أو مراجعته أو تقليل وزنه؟ تواصل معي.",
@@ -96,7 +96,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     $("#langBtn").textContent = lang === "ar" ? "EN" : "عربي";
-    document.title = (lang === "ar" ? "م. محمد عمر — ملف أعمال المنشآت المعدنية" : "Mohammed Omar — Steel Structures Portfolio");
+    document.title = (lang === "ar" ? "م. محمد عمر — ملف أعمال التصميم الإنشائي" : "Mohammed Omar — Structural Design Portfolio");
     renderAll();
   }
 
@@ -184,8 +184,10 @@
   }
 
   /* ---------- Figures derived from the data ---------- */
-  const allCodes = () => [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
+  // profile.js lists win; when a list there is empty, gather it from the projects
+  const allCodes = () => ((P.codes || []).length ? P.codes : [...new Set(PROJECTS.flatMap((p) => p.codes || []))]);
   function allCountries() {
+    if ((P.countries || []).length) return P.countries;
     const seen = new Map();   // keyed by English name, holds the { ar, en } value
     PROJECTS.forEach((p) => { if (p.country) seen.set(p.country.en || p.country, p.country); });
     return [...seen.values()];
@@ -194,10 +196,10 @@
   /* ---------- Hero extras ---------- */
   function renderHero() {
     $("#heroBlock").innerHTML = [
-      ["side.spec", t("side.specVal")],
-      ["side.scope", t("side.scopeVal")],
+      ["side.spec", L(P.specialisation)],
+      ["side.scope", L(P.scope)],
       ["side.regions", allCountries().map(L).join(" · ")],
-    ].map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("");
+    ].filter(([, v]) => v).map(([k, v]) => `<div><dt>${esc(t(k))}</dt><dd>${esc(v)}</dd></div>`).join("");
     $("#heroStats").innerHTML = [
       [PROJECTS.length, "stat.projects"],
       [allCountries().length, "stat.countries"],
@@ -209,14 +211,12 @@
     const codes = allCodes();
     const stats = [
       [PROJECTS.length, "stat.projects"],
-      [allCountries().length, "stat.countries"],
       [codes.length, "stat.codes"],
       [(P.software || []).length, "stat.software"],
     ];
     $("#stats").innerHTML = stats.map(([n, k]) => `<div class="stat"><b>${pad(n)}</b><span>${esc(t(k))}</span></div>`).join("");
     $("#codesList").innerHTML = codes.map((c) => `<li class="ltr">${esc(c)}</li>`).join("");
     $("#softwareList").innerHTML = (P.software || []).map((s) => `<li class="ltr">${esc(s)}</li>`).join("");
-    $("#sectionsList").innerHTML = (L(P.sections) || []).map((s) => `<li>${esc(s)}</li>`).join("");
   }
 
   /* ---------- Contact ---------- */

@@ -14,11 +14,11 @@
 
   const T = {
     en: {
-      word: "portfolio", doc: "Steel structures portfolio", about: "about", services: "what i do",
+      word: "portfolio", doc: "Structural design portfolio", about: "about", services: "what i do",
       projects: "projects", projectsSub: "Project register — every project with its location and design codes.",
       no: "Project no.", page: "Page", cont: "continued",
       colProject: "Project", colLocation: "Location", colCodes: "Codes",
-      spec: "Specialisation", specVal: "Steel structures design", countries: "Countries", contact: "Contact",
+      spec: "Specialisation", countries: "Countries", contact: "Contact",
       codes: "Design codes", software: "Software", sections: "Section types",
       stProjects: "Projects", stCountries: "Countries", stCodes: "Design codes", stSoftware: "Software tools",
       location: "Location", sectionsL: "Sections", scope: "Scope", notes: "Notes",
@@ -28,11 +28,11 @@
       phone: "Phone", whatsapp: "WhatsApp", email: "Email", linkedin: "LinkedIn", website: "Website",
     },
     ar: {
-      word: "ملف الأعمال", doc: "ملف أعمال المنشآت المعدنية", about: "نبذة عني", services: "ماذا أقدّم",
+      word: "ملف الأعمال", doc: "ملف أعمال التصميم الإنشائي", about: "نبذة عني", services: "ماذا أقدّم",
       projects: "المشاريع", projectsSub: "سجل المشاريع — كل مشروع مع موقعه وأكواد التصميم المستخدمة.",
       no: "مشروع رقم", page: "صفحة", cont: "تابع",
       colProject: "المشروع", colLocation: "الموقع", colCodes: "الأكواد",
-      spec: "التخصص", specVal: "تصميم المنشآت المعدنية", countries: "الدول", contact: "التواصل",
+      spec: "التخصص", countries: "الدول", contact: "التواصل",
       codes: "أكواد التصميم", software: "البرامج", sections: "أنواع القطاعات",
       stProjects: "مشاريع", stCountries: "دول", stCodes: "أكواد تصميم", stSoftware: "برامج هندسية",
       location: "الموقع", sectionsL: "القطاعات", scope: "نطاق العمل", notes: "ملاحظات",
@@ -60,8 +60,10 @@
   const waDigits = (c.whatsapp || "").replace(/\D/g, "");
   const waShown = waDigits && `+${waDigits.slice(0, 3)} ${waDigits.slice(3).replace(/(\d{3})(?=\d)/g, "$1 ")}`;
 
-  const codes = [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
-  const countries = [...new Map(PROJECTS.filter((p) => p.country).map((p) => [p.country.en || p.country, p.country])).values()];
+  // profile.js lists win; when a list there is empty, gather it from the projects
+  const codes = (P.codes || []).length ? P.codes : [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
+  const countries = (P.countries || []).length ? P.countries
+    : [...new Map(PROJECTS.filter((p) => p.country).map((p) => [p.country.en || p.country, p.country])).values()];
 
   /* ---------- Plan the pages first so the register can show page numbers ---------- */
   const plan = PROJECTS.map((p) => {
@@ -103,13 +105,13 @@
       <p class="cover__role">${esc(L(P.title))}</p>
     </div>
     <dl class="block">
-      <div><dt>${esc(T.spec)}</dt><dd>${esc(T.specVal)}</dd></div>
+      <div><dt>${esc(T.spec)}</dt><dd>${esc(L(P.specialisation))}</dd></div>
       <div><dt>${esc(T.countries)}</dt><dd>${esc(countries.map(L).join(" · "))}</dd></div>
       <div><dt>${esc(T.contact)}</dt><dd>${contactLines}</dd></div>
     </dl>`, null);
 
   /* ---------- 2. About ---------- */
-  const stats = [[PROJECTS.length, T.stProjects], [countries.length, T.stCountries], [codes.length, T.stCodes], [(P.software || []).length, T.stSoftware]];
+  const stats = [[PROJECTS.length, T.stProjects], [codes.length, T.stCodes], [(P.software || []).length, T.stSoftware]];
   page("", `
     <h2 class="title">${esc(T.about)}<i>.</i></h2>
     <p class="bio">${esc(L(P.bio))}</p>
@@ -121,7 +123,6 @@
     <div class="specs">
       <div><h4>${esc(T.codes)}</h4><ul class="chips">${codes.map((x) => `<li class="ltr">${esc(x)}</li>`).join("")}</ul></div>
       <div><h4>${esc(T.software)}</h4><ul class="chips">${(P.software || []).map((x) => `<li class="ltr">${esc(x)}</li>`).join("")}</ul></div>
-      <div><h4>${esc(T.sections)}</h4><ul class="chips">${(L(P.sections) || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
     </div>`, T.about);
 
   /* ---------- 3. Project register ---------- */

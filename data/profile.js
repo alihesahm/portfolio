@@ -14,13 +14,23 @@ window.PROFILE = {
   shortName: "m.omar",          // الشعار أعلى الصفحة
 
   title: {
-    ar: "مهندس مدني — تصميم المنشآت المعدنية",
-    en: "Civil Engineer — Steel Structures Design",
+    ar: "مهندس مدني — التصميم الإنشائي (منشآت معدنية وخرسانية)",
+    en: "Civil Engineer — Structural Design (Steel & Concrete)",
+  },
+
+  /* يظهران في المربع أعلى يسار الصفحة الرئيسية وعلى غلاف الـ PDF */
+  specialisation: {
+    ar: "التصميم الإنشائي (معدني وخرساني)",
+    en: "Structural design (steel & concrete)",
+  },
+  scope: {
+    ar: "التحليل · تصميم العناصر · الوصلات المعدنية · اللوحات الإنشائية · لوحات الورشة",
+    en: "Analysis · Member design · Steel connections · Structural design drawings · Shop drawings",
   },
 
   bio: {
-    ar: "مهندس مدني متخصص في تحليل وتصميم المنشآت المعدنية؛ من تعليات الأدوار والمخازن الاستراتيجية إلى جسور المشاة والسلالم والمظلات. أعمل على مشاريع في مصر والإمارات واليمن وفق الكود المصري (ECP) والأمريكي (AISC / ASCE) والسعودي (SBC)، بداية من النموذج التحليلي وتصميم الوصلات وحتى لوحات التنفيذ، مع التركيز على أقل وزن ممكن بتصميم آمن.",
-    en: "Civil engineer specialised in the analysis and design of steel structures — from vertical floor extensions and strategic warehouses to pedestrian bridges, stairs and canopies. I deliver projects across Egypt, the UAE and Yemen to Egyptian (ECP), American (AISC / ASCE) and Saudi (SBC) codes, covering the analytical model, connection design and construction drawings, always targeting the lightest safe design.",
+    ar: "مهندس مدني متخصص في تحليل وتصميم المنشآت المعدنية والخرسانية؛ من الفلل والأبراج السكنية إلى المخازن الصناعية وتعليات الأدوار وجسور المشاة والسلالم والمظلات. أقدّم حلولًا إنشائية وفق الأكواد الدولية والإقليمية، تشمل التحليل الإنشائي وتصميم العناصر والوصلات ولوحات التنفيذ ولوحات الورشة (Shop Drawings)، مع التركيز دائمًا على التصميم الأكثر اقتصادًا وكفاءة وأمانًا.",
+    en: "Civil Engineer specialized in the analysis and design of steel and reinforced concrete structures — from villas and high-rise buildings to industrial warehouses, vertical floor extensions, pedestrian bridges, stairs and canopies. Providing structural engineering solutions in accordance with international and regional design codes, covering structural analysis, member and connection design, construction drawings and shop drawings, always targeting the most economical, efficient and safe design.",
   },
 
   /* بيانات التواصل — ضع بياناتك الحقيقية هنا (الحقول الفارغة تختفي) */
@@ -73,12 +83,19 @@ window.PROFILE = {
     },
   ],
 
-  /* البرامج */
-  software: ["SAP2000", "ETABS", "IDEA StatiCa", "Revit", "AutoCAD", "Excel"],
+  /* أكواد التصميم — تظهر في قسم «نبذة عني» ويُحسب عددها تلقائيًا
+     (إذا تركتها فارغة [] تُجمع تلقائيًا من أكواد المشاريع) */
+  codes: ["ECP 205 (ASD)", "ECP 203", "ECP 201", "AISC 360", "ACI 318", "ASCE 7", "SBC 301", "SBC 306"],
 
-  /* أنواع القطاعات */
-  sections: {
-    ar: ["قطاعات مدرفلة على الساخن", "قطاعات مجمعة (Built-up)", "قطاعات مشكلة على البارد"],
-    en: ["Hot-rolled sections", "Built-up sections", "Cold-formed sections"],
-  },
+  /* البرامج — يُحسب عددها تلقائيًا */
+  software: ["SAP2000", "ETABS", "SAFE", "IDEA StatiCa", "RFEM", "Tekla", "CFS", "Revit", "AutoCAD", "Excel"],
+
+  /* الدول التي عملت بها — تظهر في الصفحة الرئيسية وغلاف الـ PDF
+     (إذا تركتها فارغة [] تُجمع تلقائيًا من دول المشاريع) */
+  countries: [
+    { ar: "مصر", en: "Egypt" },
+    { ar: "الإمارات", en: "UAE" },
+    { ar: "اليمن", en: "Yemen" },
+    { ar: "السعودية", en: "Saudi Arabia" },
+  ],
 };

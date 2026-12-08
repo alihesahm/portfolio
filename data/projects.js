@@ -39,27 +39,11 @@ window.PROJECTS = [
     country:  { ar: "مصر", en: "Egypt" },
     codes: ["ECP 205 (ASD)", "ECP 201"],
     sections: { ar: "قطاعات مجمعة (Built-up) من صلب ST 37", en: "Built-up sections, steel grade ST 37" },
-    software: ["SAP2000", "IDEA StatiCa"],
+    software: ["SAP2000", "IDEA StatiCa", "AutoCAD", "Tekla"],
     images: {
       model:       ["01.webp"],
       connections: ["02.webp", "03.webp", "04.webp", "05.webp"],
       drawings:    ["06.webp", "07.webp", "08.webp", "09.webp", "10.webp", "11.webp", "12.webp", "13.webp"],
-    },
-  },
-
-  {
-    folder: "images/projects/p02",
-    cover: "01.webp",
-    category: "stairs",
-    title:    { ar: "سلالم معدنية", en: "Steel Stairs" },
-    location: { ar: "القاهرة", en: "Cairo" },
-    country:  { ar: "مصر", en: "Egypt" },
-    codes: ["ECP 205 (ASD)", "ECP 201"],
-    sections: { ar: "قطاعات مدرفلة على الساخن", en: "Hot-rolled sections" },
-    software: ["SAP2000"],
-    images: {
-      model:    ["01.webp"],
-      drawings: ["02.webp", "03.webp", "04.webp"],
     },
   },
 
@@ -76,7 +60,7 @@ window.PROJECTS = [
       ar: "تغطية السقف بالخرسانة خفيفة الوزن، والجوانب بألواح Durawall.",
       en: "Lightweight concrete roof covering with Durawall panels for the sides.",
     },
-    software: ["SAP2000", "IDEA StatiCa"],
+    software: ["SAP2000", "IDEA StatiCa", "AutoCAD", "Tekla"],
     images: {
       model:       ["01.webp"],
       connections: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp"],
@@ -93,7 +77,7 @@ window.PROJECTS = [
     country:  { ar: "مصر", en: "Egypt" },
     codes: ["ECP 205 (ASD)", "ECP 201"],
     sections: { ar: "قطاعات مجمعة (Built-up)", en: "Built-up sections" },
-    software: ["SAP2000"],
+    software: ["SAP2000", "AutoCAD", "Tekla"],
     images: {
       model:    ["01.webp"],
       drawings: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp", "08.webp", "09.webp"],
@@ -113,7 +97,7 @@ window.PROJECTS = [
       ar: "تصميم الوصلة المفصلية (Pin) للجسر عبر جدول Excel مخصص.",
       en: "Bridge pin connection designed with a custom Excel sheet.",
     },
-    software: ["SAP2000", "IDEA StatiCa", "Excel"],
+    software: ["SAP2000", "IDEA StatiCa", "Excel", "AutoCAD", "Tekla"],
     images: {
       model:       ["01.webp"],
       connections: ["02.webp", "03.webp", "04.webp", "05.webp", "06.webp", "07.webp"],
@@ -134,7 +118,7 @@ window.PROJECTS = [
       ar: "مراجعة معاملات التصميم وإعادة تصميم العناصر لتحقيق أقل وزن مع تصميم آمن.",
       en: "Check design parameters and re-design members to ensure the lowest weight with a safe design.",
     },
-    software: ["ETABS", "Revit"],
+    software: ["ETABS", "Revit", "AutoCAD", "Tekla"],
     images: {
       model:         ["01.webp", "02.webp", "05.webp"],
       architectural: ["03.webp", "04.webp"],
@@ -154,7 +138,7 @@ window.PROJECTS = [
       ar: "استُخدم الكود السعودي SBC 301 للأحمال لتقارب الظروف الطبوغرافية وظروف الرياح مع اليمن.",
       en: "SBC 301 was adopted for loads as its topographic and wind conditions are the closest match to Yemen.",
     },
-    software: ["SAP2000", "IDEA StatiCa"],
+    software: ["SAP2000", "IDEA StatiCa", "AutoCAD", "Tekla"],
     images: {
       model:       ["01.webp"],
       connections: ["02.webp", "03.webp", "04.webp", "05.webp"],
@@ -172,7 +156,7 @@ window.PROJECTS = [
     codes: ["AISC 360-22", "ASCE 7"],
     sections: { ar: "قطاعات مجمعة (Built-up)", en: "Built-up sections" },
     scope: { ar: "النمذجة وتصميم العناصر.", en: "Modelling and member design." },
-    software: ["SAP2000"],
+    software: ["SAP2000", "AutoCAD", "Tekla"],
     images: {
       model:         ["01.webp"],
       architectural: ["02.webp"],
@@ -188,7 +172,7 @@ window.PROJECTS = [
     country:  { ar: "مصر", en: "Egypt" },
     codes: ["ECP 205 (ASD)", "ECP 201"],
     scope: { ar: "النمذجة وتصميم العناصر.", en: "Modelling and member design." },
-    software: ["SAP2000", "IDEA StatiCa"],
+    software: ["SAP2000", "IDEA StatiCa", "AutoCAD", "Tekla"],
     images: {
       architectural: ["01.webp"],
       model:         ["02.webp"],
