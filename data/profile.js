@@ -39,7 +39,7 @@ window.PROFILE = {
     phone: "+967 781 044 077",   // مثال: "+20 100 000 0000"
     whatsapp: "967735483011",    // رقم بدون + أو مسافات، مثال: "201000000000"
     linkedin: "",                // رابط حسابك على لينكدإن
-    website: "https://alihesahm.github.io/portfolio/",   // رابط الموقع (يظهر في ملف الـ PDF)
+    website: "https://portfolio-three-gold-99.vercel.app/",   // رابط الموقع (يظهر في ملف الـ PDF)
     location: "",                // مثال: { ar: "القاهرة، مصر", en: "Cairo, Egypt" }
   },
 
