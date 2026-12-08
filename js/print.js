@@ -62,8 +62,10 @@
 
   // profile.js lists win; when a list there is empty, gather it from the projects
   const codes = (P.codes || []).length ? P.codes : [...new Set(PROJECTS.flatMap((p) => p.codes || []))];
-  const countries = (P.countries || []).length ? P.countries
-    : [...new Map(PROJECTS.filter((p) => p.country).map((p) => [p.country.en || p.country, p.country])).values()];
+  // countries listed in profile.js first, then any new country found in the projects (no duplicates)
+  const countries = [...[...(P.countries || []), ...PROJECTS.map((p) => p.country).filter(Boolean)]
+    .reduce((m, c) => { const k = String(c.en || c).trim().toLowerCase(); if (k && !m.has(k)) m.set(k, c); return m; }, new Map())
+    .values()];
 
   /* ---------- Plan the pages first so the register can show page numbers ---------- */
   const plan = PROJECTS.map((p) => {

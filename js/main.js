@@ -186,10 +186,12 @@
   /* ---------- Figures derived from the data ---------- */
   // profile.js lists win; when a list there is empty, gather it from the projects
   const allCodes = () => ((P.codes || []).length ? P.codes : [...new Set(PROJECTS.flatMap((p) => p.codes || []))]);
+  // countries listed in profile.js first, then any new country found in the projects (no duplicates)
   function allCountries() {
-    if ((P.countries || []).length) return P.countries;
-    const seen = new Map();   // keyed by English name, holds the { ar, en } value
-    PROJECTS.forEach((p) => { if (p.country) seen.set(p.country.en || p.country, p.country); });
+    const seen = new Map();   // keyed by English name (case-insensitive), holds the { ar, en } value
+    const add = (c) => { const k = String(c.en || c).trim().toLowerCase(); if (k && !seen.has(k)) seen.set(k, c); };
+    (P.countries || []).forEach(add);
+    PROJECTS.forEach((p) => { if (p.country) add(p.country); });
     return [...seen.values()];
   }
 
